@@ -10,6 +10,8 @@ Terraform before deployment. It also inspects deployed zonal posture, checks ena
 performs confirmed supported zonal updates, generates existing-resource remediation or replacement
 scaffolds, and manages ordinary Azure Service Groups, zonal-resiliency goals, goal-resource
 participation, SLIs, Standard Usage Plans, and supported Azure Backup and recovery workflows.
+It also inspects and checks Stay Resilient zone-down drills and Recovery Plans and performs their
+supported confirmed configuration changes.
 
 The plugin combines a GitHub Copilot agent with the authoritative Azure Resiliency tools in Azure
 MCP. The agent gathers repository context and orchestrates the workflow; the hosted Azure
@@ -123,7 +125,7 @@ After installation:
 
 ## What's included
 
-The plugin provides one customer-facing agent backed by twenty-two Azure MCP tools.
+The plugin provides one customer-facing agent backed by twenty-six Azure MCP tools.
 
 | Azure MCP tool | What it does |
 | --- | --- |
@@ -149,6 +151,10 @@ The plugin provides one customer-facing agent backed by twenty-two Azure MCP too
 | `resiliencyagent_dataresiliency_get` | Assesses Azure Backup and Azure Site Recovery (ASR) coverage, posture, alerts, jobs, eligibility, troubleshooting, restore guidance, and portal handoffs. |
 | `resiliencyagent_dataresiliency_manage` | Orchestrates supported guided Azure Backup changes through backend validation, sequencing, and confirmation. |
 | `resiliencyagent_dataresiliency_generate` | Generates but never executes customer-run Azure Backup scripts and ARM, Bicep, or Terraform automation. |
+| `resiliencyagent_drills_get` | Lists, compares, diagnoses, resyncs, and validates Stay Resilient zone-down drills without executing them. |
+| `resiliencyagent_drills_manage` | Creates and configures drills, resources, monitoring, settings, prerequisites, and run notes with confirmation. |
+| `resiliencyagent_recoveryplans_get` | Lists, compares, diagnoses, checks, and validates Recovery Plans, resources, recovery groups, and jobs without executing recovery. |
+| `resiliencyagent_recoveryplans_manage` | Creates and configures Recovery Plans, recovery groups, resources, protection choices, and prerequisites with confirmation. |
 
 ## Common workflows
 
@@ -349,6 +355,28 @@ supported Azure VM Backup scenarios. The agent can also generate failed-job retr
 confirmed vault-deletion scripts. Generated automation is returned for customer review and is never
 executed or deployed by the plugin.
 
+### Inspect and configure Stay Resilient drills
+
+```text
+Explain why drill ZonalDrill-Contoso on Service Group ContosoAppFleetSG is not ready.
+```
+
+The agent can inspect drills, resources, runs, monitoring, dependencies and readiness, submit
+resync-readiness or execution-validation checks, and attach the complete supporting list. It can
+create or update drill configuration after showing the exact proposed change and receiving explicit
+confirmation. Drill execution and deletion remain Azure Portal workflows.
+
+### Inspect and configure Recovery Plans
+
+```text
+Show why Recovery Plan ContosoRecoveryPlan is not ready and list its resources in recovery order.
+```
+
+The agent can inspect Recovery Plans, resources, protection choices, recovery groups, jobs and
+readiness, and can validate operations without executing them. It can create or update supported
+plan configuration after explicit confirmation. Failover, reprotect, failback, finalize, job
+resume or retry, and deletion remain Azure Portal workflows.
+
 ## Using local files
 
 When an assessment or template review needs a local file, the agent shows you the file it wants to
@@ -376,6 +404,8 @@ Depending on the request, the Azure Resiliency service may return:
 - Azure Backup eligibility and configuration-status reports.
 - Azure Backup Azure CLI, PowerShell, REST, ARM JSON, Bicep, and Terraform automation.
 - Failed-job retrigger and vault-deletion scripts.
+- Complete Stay Resilient drill, run, resource, Recovery Plan, recovery-group, and recovery-job lists.
+- Stay Resilient readiness, validation, prerequisite, and configuration results.
 - Suggested next steps for continuing the same conversation.
 
 New generated files, detailed reports, and structured Service Group and Goals results are preserved
@@ -383,6 +413,8 @@ as timestamped artifact sets under `azure-resiliency/`. Multi-file templates kee
 filenames and relative references in one folder. Corrected review content is applied to matching
 existing files without creating duplicate source copies. Structured results use readable Markdown
 with absolute Azure Portal links, and the agent provides clickable file links for review.
+Stay Resilient complete lists use the `stay-resilient` artifact family and retain the authoritative
+`FullList.md` filename.
 Completed backend responses carry an authoritative presentation policy. The plugin presents those
 responses verbatim and never acts on suggested next steps without a new explicit user selection.
 
