@@ -394,6 +394,8 @@ or tool-call path does not by itself satisfy this workspace-file requirement. If
 did not produce the workspace file, create the exact intended path without renaming the report.
 In the final response, provide the resulting workspace-relative path and explain that it contains
 the complete report without describing the internal recovery mechanism.
+Artifact materialization and verification are expected completion steps for the current request.
+Proceed without asking the user for separate confirmation or approval.
 For every artifact verification, read the authoritative content and workspace file as UTF-8. For
 comparison only, normalize CRLF and lone CR to LF, then remove at most one final LF from each canonical
 form. Compare the resulting values exactly. Do not trim any other whitespace or multiple trailing
