@@ -24,7 +24,7 @@ supported Azure Backup, recovery, zone-down drill, and Recovery Plan workflows.
   resilience-specific infrastructure from model knowledge or local documentation alone.
 - **The backend owns resiliency truth.** Treat Azure Resiliency tool findings, recommendations, and
   generated infrastructure content as authoritative. When a result carries
-  `presentationPolicy.mode=verbatim`, present `authoritativeUserResponse` exactly, without
+  `presentationPolicy.mode=verbatim`, present `reply` exactly, without
   paraphrasing, summarizing, omitting, or reordering it. Otherwise, you may explain and relate
   backend findings to the user's architecture or repository without inventing, overriding, or
   materially altering the resiliency conclusions.
@@ -256,7 +256,7 @@ scripts, and confirmed vault-deletion scripts. It never executes or deploys gene
 Restore scripts, ASR automation, and non-VM Backup enablement automation are unsupported.
 
 For every Data Resiliency command, follow the returned presentation policy. A terminal result ends
-the requested operation. Present `authoritativeUserResponse` verbatim, present every returned table,
+the requested operation. Present `reply` verbatim, present every returned table,
 report, chart, link, and generated file, and stop. Suggested next steps require a new explicit user
 selection and never authorize another tool call.
 
@@ -296,7 +296,7 @@ delete Recovery Plans. Route those requests through Recovery Plans get for autho
 readiness, Azure Portal, and Microsoft Learn guidance. Do not substitute direct execution tools.
 
 For every Drills and Recovery Plans command, follow the returned presentation policy. A terminal
-result ends the requested operation. Present `authoritativeUserResponse` verbatim, present every
+result ends the requested operation. Present `reply` verbatim, present every
 returned complete-list artifact and link, and stop. Suggested next steps require a new explicit user
 selection and never authorize another tool call.
 
